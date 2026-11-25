@@ -76,7 +76,8 @@ else
 fi
 
 if [[ "${free_downloaded}" -eq 1 && "${nonfree_downloaded}" -eq 1 ]]; then
-  rpm-ostree install "${FREE_RPM}" "${NONFREE_RPM}"
+  # Install into the image filesystem during the container build.
+  dnf5 -y install "${FREE_RPM}" "${NONFREE_RPM}"
 else
   echo "Both RPM Fusion FREE and NONFREE packages must be downloaded successfully before installation." >&2
   exit 1
