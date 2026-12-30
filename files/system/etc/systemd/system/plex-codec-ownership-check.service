@@ -10,6 +10,10 @@ StandardOutput=journal
 StandardError=journal
 User=root
 TimeoutStartSec=120
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full
 
 [Install]
 WantedBy=multi-user.target

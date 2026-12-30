@@ -9,6 +9,10 @@ ExecStart=/bin/bash /usr/bin/plex-codec-cleanup.sh
 StandardOutput=journal
 StandardError=journal
 User=root
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full
 
 # Timeout after 5 minutes
 TimeoutStartSec=300

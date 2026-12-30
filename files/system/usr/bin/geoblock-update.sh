@@ -16,12 +16,13 @@ log() {
 }
 
 mkdir -p "$STATE_DIR"
+restorecon -Fv "$STATE_DIR" 2>/dev/null || true
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 fetch() {
     local url=$1 out=$2
-    curl -sf --max-time 60 "$url" | grep -E '^[0-9a-fA-F.:]+/[0-9]+$' >> "$out"
+    curl -sf --proto '=https' --tlsv1.2 --max-time 60 "$url" | grep -E '^[0-9a-fA-F.:]+/[0-9]+$' >> "$out"
 }
 
 download_ok=true
@@ -46,6 +47,7 @@ if $download_ok && [ "$(cat "$tmp/v4" "$tmp/v6" | wc -l)" -ge "$MIN_ENTRIES" ]; 
     } > "$tmp/geoblock.nft"
     nft -c -f "$tmp/geoblock.nft"
     install -m 600 "$tmp/geoblock.nft" "$RULESET"
+    restorecon -Fv "$RULESET" 2>/dev/null || true
     log "Downloaded $(wc -l < "$tmp/v4") IPv4 / $(wc -l < "$tmp/v6") IPv6 ranges for: $COUNTRIES"
 elif [ -f "$RULESET" ]; then
     log "Download failed or incomplete; loading cached ruleset"

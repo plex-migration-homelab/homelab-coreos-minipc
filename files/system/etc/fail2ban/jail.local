@@ -39,6 +39,7 @@ enabled = true
 filter = plex-abuse
 # UPDATED PATH
 logpath = /var/log/caddy/access.log
+banaction = nftables[type=custom, chain_hook=prerouting, chain_priority=-150, blocktype=drop]
 maxretry = 20
 findtime = 1m
 bantime = 1h

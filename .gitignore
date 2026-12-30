@@ -13,6 +13,7 @@ config/wireguard/peer-configs/
 config/wireguard/*.key
 *.key
 *.pem
+*.cred
 
 # Docker Compose environment files (contain secrets)
 compose/.env
