@@ -301,7 +301,7 @@ storage:
         inline: |
           [Interface]
           PrivateKey = your-private-key
-          Address = 10.253.0.1/24
+          Address = 10.0.0.1/24
           ListenPort = 51820
 ```
 

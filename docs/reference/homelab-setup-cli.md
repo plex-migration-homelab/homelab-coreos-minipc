@@ -1,6 +1,6 @@
 # Homelab Setup CLI Reference
 
-The `homelab-setup` CLI is an interactive Go-based tool for configuring a homelab environment on **UBlue uCore** (immutable Fedora with rpm-ostree). The binary is bundled in the image at `/usr/bin/homelab-setup` and automatically updated via GitHub Actions from the [plex-migration-homelab/homelab-setup](https://github.com/plex-migration-homelab/homelab-setup) repository.
+The `homelab-setup` CLI is an interactive Go-based tool for configuring a homelab environment on **UBlue uCore** (immutable Fedora with rpm-ostree). The binary is bundled in the image at `/usr/bin/homelab-setup` and automatically updated via GitHub Actions from the private companion repository `plex-migration-homelab/homelab-setup`.
 
 ## Table of Contents
 
@@ -225,7 +225,7 @@ http://<your-ip>:25600      # Komga
 
 ### Main Orchestrator
 
-**`homelab-setup.sh`**
+**`homelab-setup`**
 - Interactive menu-driven interface
 - Run all steps or individual scripts
 - Progress tracking
@@ -352,8 +352,8 @@ PUID=1000
 PGID=1000
 TZ=America/Chicago
 APPDATA_PATH=/var/lib/containers/appdata
-NFS_SERVER=192.168.7.10
-WG_SERVER_IP=10.253.0.1/24
+NFS_SERVER=192.0.2.10
+WG_SERVER_IP=10.0.0.1/24
 # ... and more
 ```
 
@@ -401,7 +401,7 @@ COLLABORA_PASSWORD=xxx
 ### Running Complete Setup
 
 ```bash
-./homelab-setup.sh
+homelab-setup
 # Select: [A] Run All Steps
 ```
 
@@ -431,7 +431,7 @@ Scripts are idempotent and will detect existing configuration:
 ### Resetting Setup
 
 ```bash
-./homelab-setup.sh
+homelab-setup
 # Select: [R] Reset Setup
 # This removes markers and backs up configuration
 ```
